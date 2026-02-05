@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- saved from url=(0029)https://localhost:7115/Webphu -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qua tang cua VTTH</title>
+    <link rel="stylesheet" href="./Qua tang cua VTTH2_files/bootstrap.min.46ein0sx1k.css">
+    <link rel="stylesheet" href="./Qua tang cua VTTH2_files/site.b9sayid5wm.css">
+    <style>
+        /* CSS tạo hiệu ứng trái tim */
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            color: #ff4d6d;
+            user-select: none;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div b-xgsde8q5kd="" class="container-fluid p-0">
+        <main b-xgsde8q5kd="" role="main">
+            
+<div class="text-center">
+    <div class="custom-container mt-5">
+        <h1 class="display-4">Bây giờ thì chọn quà eim nhé ❤️❤️❤️</h1>
+
+        <div class="button-area">
+            <p class="text-muted">Nhấn vào từng hộp quà để xem bất ngờ eim nhé</p>
+
+            <div class="gift-container mt-4">
+                <button class="gift-box" onclick="showGift(&#39;Một buổi đi chơi ở bất cứ đâu em chọn 🌸&#39;)">
+                    🎁 <span>Quà 1</span>
+                </button>
+
+                <button class="gift-box" onclick="showGift(&#39;Một món quà như vòng tay, dây chuyền, túi xách 😊&#39;)">
+                    🎁 <span>Quà 2</span>
+                </button>
+
+                <button class="gift-box" onclick="showGift(&#39;Trẻ con mới chọn, em lấy cả 2 luôn nhé! 😘&#39;)">
+                    🎁 <span>Quà 3</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="customModalOverlay" class="modal-overlay">
+    <div class="custom-modal-box">
+        <h3 id="modalTitle">❤️ Món quà từ người eo tương lai gửi em  ❤️</h3>
+        <p id="modalBodyText">Nội dung quà tặng...</p>
+        <button onclick="closeMyModal()" class="close-modal-btn">Yêu quá đi!</button>
+    </div>
+</div>
+
+<style>
+    /* 1. Hình nền và giao diện chung */
+    body {
+        background-image: url('/images/anh VTTH 2.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .custom-container {
+        background-color: rgba(255, 255, 255, 0.85);
+        padding: 40px;
+        border-radius: 30px;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        backdrop-filter: blur(5px);
+    }
+
+    /* 2. Style cho các hộp quà */
+    .gift-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .gift-box {
+        background: white;
+        border: 2px solid #ff4d6d;
+        border-radius: 20px;
+        padding: 20px;
+        font-size: 50px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+        .gift-box span {
+            font-size: 16px;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+            background-color: #fff0f3;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+        }
+
+    /* 3. Lớp nền mờ căn giữa hộp thoại */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 99999;
+        display: none; /* Ẩn lúc đầu */
+        align-items: center; /* Căn giữa dọc */
+        justify-content: center; /* Căn giữa ngang */
+        backdrop-filter: blur(8px);
+    }
+
+    /* 4. Hộp thoại thông báo */
+    .custom-modal-box {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        text-align: center;
+        max-width: 450px;
+        width: 85%;
+        box-shadow: 0 20px 50px rgba(255, 77, 109, 0.5);
+        border: 3px solid #ff4d6d;
+        animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popUp {
+        from {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .close-modal-btn {
+        background: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 12px 35px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: 0.3s;
+    }
+
+        .close-modal-btn:hover {
+            background: #ff1a4a;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+</style>
+
+<script>
+    function showGift(message) {
+        // Hiện lớp nền mờ và căn giữa theo flex
+        const overlay = document.getElementById('customModalOverlay');
+        overlay.style.display = 'flex';
+        // Đổi nội dung tin nhắn
+        document.getElementById('modalBodyText').innerText = message;
+    }
+
+    function closeMyModal() {
+        // Ẩn lớp nền
+        document.getElementById('customModalOverlay').style.display = 'none';
+    }
+</script>
+        </main>
+    </div>
+
+    <script src="./Qua tang cua VTTH2_files/jquery.min.o1o13a6vjx.js.download"></script>
+    <script src="./Qua tang cua VTTH2_files/bootstrap.bundle.min.493y06b0oq.js.download"></script>
+
+    <script>
+        // Script tạo trái tim rơi ngẫu nhiên
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; // Bạn có thể thay bằng 💖 hoặc 💕
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 10 + 15 + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Tốc độ rơi: 300ms tạo 1 trái tim
+        setInterval(createHeart, 300);
+    </script>
+
+    
+
+<!-- Visual Studio Browser Link -->
+<script type="text/javascript" src="./Qua tang cua VTTH2_files/browserLink" async="async" id="__browserLink_initializationData" data-requestid="a6f8d6fc802342ae8b93dbf89d9dec0a" data-requestmappingfromserver="false" data-connecturl="http://localhost:54740/873fa4ae3d3b4e829c1dbf957080d498/browserLink"></script>
+<!-- End Browser Link -->
+<script src="./Qua tang cua VTTH2_files/aspnetcore-browser-refresh.js.download"></script>
+<div class="heart" style="left: 54.5888vw; animation-duration: 2.98691s; opacity: 0.0849948; font-size: 23.5323px;">❤️</div><div class="heart" style="left: 67.7267vw; animation-duration: 4.7719s; opacity: 0.820349; font-size: 18.062px;">❤️</div><div class="heart" style="left: 83.6613vw; animation-duration: 2.29512s; opacity: 0.825713; font-size: 22.4733px;">❤️</div><div class="heart" style="left: 56.0295vw; animation-duration: 4.09591s; opacity: 0.0627057; font-size: 19.1103px;">❤️</div><div class="heart" style="left: 91.8967vw; animation-duration: 4.53707s; opacity: 0.586568; font-size: 20.9045px;">❤️</div><div class="heart" style="left: 27.914vw; animation-duration: 3.60345s; opacity: 0.284632; font-size: 18.883px;">❤️</div><div class="heart" style="left: 20.7755vw; animation-duration: 2.65423s; opacity: 0.970978; font-size: 21.3365px;">❤️</div><div class="heart" style="left: 76.556vw; animation-duration: 3.39389s; opacity: 0.54859; font-size: 19.4446px;">❤️</div><div class="heart" style="left: 84.5273vw; animation-duration: 3.20177s; opacity: 0.499719; font-size: 21.0169px;">❤️</div><div class="heart" style="left: 76.5203vw; animation-duration: 3.87206s; opacity: 0.88984; font-size: 18.7738px;">❤️</div><div class="heart" style="left: 76.5801vw; animation-duration: 2.2232s; opacity: 0.735547; font-size: 23.9956px;">❤️</div><div class="heart" style="left: 56.888vw; animation-duration: 2.02862s; opacity: 0.0834933; font-size: 22.3823px;">❤️</div><div class="heart" style="left: 80.5599vw; animation-duration: 3.77125s; opacity: 0.514183; font-size: 24.8171px;">❤️</div><div class="heart" style="left: 45.0145vw; animation-duration: 4.09635s; opacity: 0.553235; font-size: 22.1759px;">❤️</div><div class="heart" style="left: 30.9932vw; animation-duration: 3.81448s; opacity: 0.333543; font-size: 19.1548px;">❤️</div><div class="heart" style="left: 5.27581vw; animation-duration: 3.89926s; opacity: 0.637711; font-size: 20.1312px;">❤️</div></body></html>
